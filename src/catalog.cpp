@@ -611,7 +611,7 @@ std::vector<Item>& items() {
     chip("74hc165", "74HC165 8-bit PISO Shift Register", "Logic", 16, "74HC165", "SH/LD,CLK,E,F,G,H,QH',GND,QH,SER,A,B,C,D,CLKINH,VCC",
          "Reads 8 inputs into a serial stream (button matrices).", "", "");
     chip("74hc245", "74HC245 Octal Bus Transceiver", "Logic", 20, "74HC245", "DIR,A1,A2,A3,A4,A5,A6,A7,A8,GND,B8,B7,B6,B5,B4,B3,B2,B1,OE,VCC",
-         "Bidirectional 8-bit buffer.", "", "");
+         "Bidirectional 8-bit buffer.", "logic", "VCC=20;GND=10;XCVR 1,19,2,18>2,18;XCVR 1,19,3,17>3,17;XCVR 1,19,4,16>4,16;XCVR 1,19,5,15>5,15;XCVR 1,19,6,14>6,14;XCVR 1,19,7,13>7,13;XCVR 1,19,8,12>8,12;XCVR 1,19,9,11>9,11");
     chip("74hc393", "74HC393 Dual 4-bit Counter", "Logic", 14, "74HC393", "1CLK,1CLR,1QA,1QB,1QC,1QD,GND,2QD,2QC,2QB,2QA,2CLR,2CLK,VCC",
          "Two ripple counters, counting on the falling clock edge." + lg, "logic", "VCC=14;GND=7;CNT 1,2>3,4,5,6;CNT 13,12>11,10,9,8");
     chip("74hc595", "74HC595 8-bit Shift Register", "Logic", 16, "74HC595", "QB,QC,QD,QE,QF,QG,QH,GND,QH',SRCLR,SRCLK,RCLK,OE,SER,QA,VCC",

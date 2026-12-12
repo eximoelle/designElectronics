@@ -199,7 +199,7 @@ add("74HC241", "Octal Buffer, Tri-State (OE and ~OE)", "Two groups of four buffe
     OCT_BUF.replace("~2OE", "2OE"), "", "sn74hc241", ("74LS241", "74LS241_Split"))
 add("74HC244", "Octal Buffer, Tri-State", "Two groups of four non-inverting line drivers.", P20, OCT_BUF, "", "sn74hc244", ("74LS244", "74LS244_Split"))
 add("74HC245", "Octal Bus Transceiver, Tri-State", "Bidirectional 8-bit buffer; DIR sets the direction.", P20,
-    "DIR A1 A2 A3 A4 A5 A6 A7 A8 GND B8 B7 B6 B5 B4 B3 B2 B1 ~OE VCC", "", "sn74hc245", ("74LS245",), True)
+    "DIR A1 A2 A3 A4 A5 A6 A7 A8 GND B8 B7 B6 B5 B4 B3 B2 B1 ~OE VCC", "VCC=20;GND=10;XCVR 1,19,2,18>2,18;XCVR 1,19,3,17>3,17;XCVR 1,19,4,16>4,16;XCVR 1,19,5,15>5,15;XCVR 1,19,6,14>6,14;XCVR 1,19,7,13>7,13;XCVR 1,19,8,12>8,12;XCVR 1,19,9,11>9,11", "sn74hc245", ("74LS245",), True)
 add("74HC540", "Octal Inverting Buffer, Tri-State (flow-through)", "Eight inverting buffers with inputs and outputs on opposite sides.", P20,
     "~OE1 A1 A2 A3 A4 A5 A6 A7 A8 GND Y8 Y7 Y6 Y5 Y4 Y3 Y2 Y1 ~OE2 VCC", "", "sn74hc540", ("74LS540",))
 add("74HC541", "Octal Buffer, Tri-State (flow-through)", "Eight buffers with inputs and outputs on opposite sides.", P20,

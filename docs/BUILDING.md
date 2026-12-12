@@ -108,3 +108,16 @@ for s in 16 32 128 256 512; do
 done
 iconutil -c icns AppIcon.iconset -o platform/apple/AppIcon.icns && rm -r AppIcon.iconset
 ```
+
+## Carrera build for Apple Silicon
+
+Use CMake, Ninja, SDL3, FreeType and HarfBuzz from Homebrew. From the repository root:
+
+```sh
+git clone --depth 1 -b release-3.2.x https://github.com/libsdl-org/SDL_ttf.git external/SDL_ttf
+sh build-carrera.sh
+python3 tests/hc245_test.py build-carrera/designElectronics.app/Contents/MacOS/designElectronics
+python3 tools/package_carrera.py
+```
+
+The packaging script creates a locally signed `build-carrera/designElectronics Carrera.app` with its own bundle identifier and bundled Homebrew libraries. It requires a fresh destination. The app still shares the upstream preferences and autosave directory. Use one GUI at a time and pass `--mcp --standalone` for isolated tests.

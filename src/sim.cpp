@@ -1053,6 +1053,12 @@ SimResult Simulator::step(const Document& doc, const Connectivity& conn, const s
                                 auto clockLow = [&](size_t i) { return N(p, ins[i]) != FLOAT && !level(i, false); };
                                 if (lv.size() > 4) lv[4] = L(!(c == 9 && clockLow(0)));
                                 if (lv.size() > 5) lv[5] = L(!(c == 0 && clockLow(1)));
+                            } else if (K == "XCVR") {
+                                // DIR, active-low OE, A, B > A, B. The input side stays high-Z.
+                                if (ins.size() == 4 && lv.size() == 2 && !level(1, false)) {
+                                    if (level(0, false)) lv[1] = L(level(2, false));
+                                    else lv[0] = L(level(3, false));
+                                }
                             } else if (K == "TRI") {
                                 if (ins.size() == 2 && !lv.empty()) lv[0] = level(1, false) ? 0 : L(level(0, false));
                             } else if (K == "DEC138" && ins.size() == 6) {
